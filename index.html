@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iSMM Ministries · design pickers</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9efe7; color: #1b1d1a; font: 400 17px/1.55 'Atkinson Hyperlegible', system-ui, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 48px clamp(16px, 4vw, 40px) 64px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+  header img { width: 56px; height: 56px; }
+  h1 { margin: 0; font-size: clamp(26px, 3vw, 36px); line-height: 1.1; }
+  h2 { margin: 40px 0 16px; font-size: 22px; }
+  h2 small { color: #4a4f47; font-weight: 400; font-size: 16px; }
+  .intro { color: #4a4f47; max-width: 44em; margin: 12px 0 8px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  .card { display: flex; flex-direction: column; gap: 6px; padding: 20px; background: #fff; border: 1px solid #dcd8cc; border-radius: 10px; color: inherit; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+  a.card:hover, a.card:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,.12); outline: 2px solid #1f6b41; }
+  .card h3 { margin: 0; font-size: 19px; line-height: 1.25; }
+  .card p { margin: 0; color: #4a4f47; font-size: 15px; flex: 1; }
+  .meta { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 14px; font-weight: 700; color: #1f6b41; }
+  .card.soon { background: #f4f6f2; border-style: dashed; }
+  .card.soon h3 { color: #5b6058; }
+  .card.soon .meta { color: #5b6058; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #e3e0d3; color: #4a4f47; font-size: 13px; font-weight: 700; }
+  .top { display: inline-block; margin-top: 12px; color: #1f6b41; font-weight: 700; }
+  footer { margin-top: 48px; color: #4a4f47; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <header><img src="seal.webp" alt="iSMM seal"><h1>iSMM Ministries</h1></header>
+  <p class="intro">Every ministry's design picker in one place. Open a card to compare that ministry's design directions. Ministries marked <span class="badge">Coming soon</span> don't have a picker yet.</p>
+  <a class="top" href="https://ismmcogic-designs.vercel.app/">iSMM main site designs →</a>
+  <div id="root"></div>
+  <footer><span id="count"></span></footer>
+</main>
+<script>
+// url = deployed picker; n = number of design directions. No url = coming soon.
+const MINISTRIES = [
+  { name: 'Helen Givens International Bible Bowl', kind: 'Competition', line: 'Teams answer on scripture, COGIC history and doctrine.', url: 'https://biblebowl-ministry-designs.vercel.app/', n: 30 },
+  { name: 'Spelling Bee', kind: 'Competition', line: 'Builds language and communication to share the Gospel with confidence.', url: 'https://spellingbee-ministry-designs.vercel.app/', n: 15 },
+  { name: 'Oratorical', kind: 'Competition', line: 'Speech formats and delivery that move a room.' },
+  { name: 'Dr. Glenda Goodson International Creative Writing', kind: 'Competition', line: 'Poetry, creative writing and essay.' },
+  { name: 'Math Olympiad', kind: 'Competition', line: 'Grades 3–12 across five levels.', url: 'https://matholympiad-ministry-designs.vercel.app/', n: 18 },
+  { name: 'COGIC STEM Scholar', kind: 'Competition', line: 'A virtual science project competition judged by experts.' },
+  { name: 'Robotics', kind: 'Competition', line: 'Hands-on engineering, programming and physics with Edison robots.', url: 'https://robotics-ministry-designs.vercel.app/', n: 15 },
+  { name: 'Digital Production Lab', kind: 'Competition', line: 'Create, communicate and influence through digital content.' },
+  { name: 'Chess Competition & Training', kind: 'Competition', line: 'Analyze, strategize, and win the prize.', url: 'https://smmchess-designs.vercel.app/', n: 15 },
+  { name: 'Dr. Jessie Williams eSports Invitational', kind: 'Competition', line: 'Non-violent bracket tournaments in Rocket League, NBA 2K and Mario Kart.', url: 'https://esports-ministry-designs.vercel.app/', n: 17 },
+  { name: 'Black Achievement Bowl', kind: 'Competition', line: 'History, faith, STEM, the arts and politics.' },
+  { name: 'La Barbara Whitehead International Talent Hour', kind: 'Competition', line: 'Singing, dance, drumming and instruments, ages 5 to 22.' },
+  { name: 'Step and Drill Team', kind: 'Competition', line: 'Discipline, teamwork and creativity in precise performance.' },
+  { name: 'International Gospel Play', kind: 'Seminar', line: 'Drama and theatre as a soul-winning tool.', url: 'https://gospelplay-ministry-designs.vercel.app/', n: 15 },
+  { name: 'Political Education & Justice', kind: 'Seminar', line: 'Youth run the iSMM Village, a model municipal government.' },
+  { name: 'Success Talks / Shark Tank', kind: 'Seminar', line: 'Pitch, network and learn from accomplished professionals.' },
+  { name: 'Financial District / Holy Millionaires', kind: 'Seminar', line: 'Financial literacy and the Wall Street Project.' },
+  { name: 'C.O.G.I.C. Gentlemen’s Workshop', kind: 'Seminar', line: 'Young men 12–22 grow in image, attitude and integrity.' },
+  { name: 'C.O.G.I.C. Young Ladies Workshop', kind: 'Seminar', line: 'Self-awareness and self-appreciation for young women.' },
+];
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function card(m) {
+  const inner = `<h3>${esc(m.name)}</h3><p>${esc(m.line)}</p>`;
+  if (!m.url) return `<div class="card soon">${inner}<div class="meta"><span class="badge">Coming soon</span></div></div>`;
+  return `<a class="card" href="${m.url}">${inner}<div class="meta"><span>${m.n} designs</span><span>Open picker →</span></div></a>`;
+}
+const root = document.getElementById('root');
+for (const [kind, label] of [['Competition', 'Competitions'], ['Seminar', 'Seminars']]) {
+  const list = MINISTRIES.filter(m => m.kind === kind);
+  const live = list.filter(m => m.url).length;
+  root.insertAdjacentHTML('beforeend', `<h2>${label} <small>${live} of ${list.length} have a picker</small></h2><div class="grid">${list.map(card).join('')}</div>`);
+}
+document.getElementById('count').textContent = `${MINISTRIES.filter(m => m.url).length} of ${MINISTRIES.length} ministries have a picker.`;
+</script>
+</body>
+</html>
