@@ -7,43 +7,43 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#1d4d33; --bg2:#26603f; --ink:#f4f1e6; --muted:#dbe6de; --gold:#f0c24f; --card:#f7f3e4; --card-ink:#14201a; --card-muted:#38453d; --green:#17603a; }
+  :root { --paper:#ffc21a; --card:#fff8e8; --ink:#3a1d12; --muted:#52342a; --focus:#1b3bd1; --d:"Bagel Fat One", ui-rounded, sans-serif; --b:"Figtree", ui-sans-serif, sans-serif; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.55 'Atkinson Hyperlegible', system-ui, sans-serif; }
-  .hero { background: var(--bg2); border-bottom: 4px solid var(--gold); }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
-  .hero .wrap { padding-top: 48px; padding-bottom: 40px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.55 var(--b); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+  .hero { padding: 56px 0 28px; }
   main.wrap { padding-bottom: 64px; }
-  header { display: flex; align-items: center; gap: 18px; }
-  header img { width: 72px; height: 72px; }
-  h1 { margin: 0; font-size: clamp(30px, 4vw, 46px); line-height: 1.05; color: #fff; letter-spacing: -.01em; }
-  h2 { margin: 48px 0 18px; font-size: 24px; color: var(--gold); display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
-  h2 small { color: var(--muted); font-weight: 400; font-size: 16px; }
-  .intro { color: var(--muted); max-width: 44em; margin: 18px 0 16px; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  header img { width: 64px; height: 64px; border-radius: 50%; display: block; margin-bottom: 20px; }
+  h1 { margin: 0; display: flex; flex-wrap: wrap; gap: .18em .5em; font: 400 clamp(1.6rem, 5.4vw, 4.6rem)/1 var(--d); }
+  .word { display: flex; gap: .06em; }
+  .tile { display: inline-grid; place-items: center; min-width: 1.05em; padding: .1em .12em .16em; border-radius: .16em; color: #fff8e8; background: var(--c); box-shadow: 0 .07em 0 var(--ink); }
+  @media (prefers-reduced-motion: no-preference) { .tile { animation: drop 600ms cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--i) * 45ms); } @keyframes drop { from { opacity: 0; transform: translateY(-30px) rotate(-8deg); } } }
+  h2 { margin: 52px 0 20px; font: 400 clamp(1.6rem, 3vw, 2.2rem)/1.1 var(--d); display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
+  h2 small { color: var(--muted); font: 600 16px var(--b); }
+  .intro { color: var(--ink); max-width: 46em; margin: 22px 0 18px; font-size: 1.15rem; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
-  .card { display: flex; flex-direction: column; gap: 8px; padding: 22px; background: var(--card); border-left: 6px solid var(--green); border-radius: 12px; color: var(--card-ink); text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.35); transition: transform .2s, box-shadow .2s; }
-  a.card:hover, a.card:focus-visible { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(0,0,0,.5); outline: 3px solid var(--gold); outline-offset: 2px; }
-  .card h3 { margin: 0; font-size: 20px; line-height: 1.25; color: var(--card-ink); }
-  .card p { margin: 0; color: var(--card-muted); font-size: 15px; flex: 1; }
-  .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; font-size: 14px; font-weight: 700; color: var(--green); }
-  .meta .go { background: var(--green); color: #fff; padding: 6px 14px; border-radius: 999px; }
-  a.card:hover .go { background: #0f4a2b; }
-  .card.soon { background: rgba(255,255,255,.05); border: 1.5px dashed rgba(244,241,230,.4); border-left-width: 1.5px; padding-left: 26.5px; box-shadow: none; color: var(--ink); }
-  .card.soon h3 { color: var(--ink); }
-  .card.soon p { color: var(--muted); }
-  .badge { display: inline-block; padding: 3px 12px; border-radius: 999px; background: transparent; border: 1.5px solid var(--gold); color: var(--gold); font-size: 13px; font-weight: 700; }
-  .top { display: inline-block; padding: 10px 20px; border-radius: 999px; background: var(--gold); color: #1a1405; font-weight: 700; text-decoration: none; }
-  .top:hover, .top:focus-visible { background: #fff; outline: 3px solid var(--gold); outline-offset: 2px; }
-  footer { margin-top: 48px; color: var(--muted); font-size: 14px; }
+  .card { display: flex; flex-direction: column; gap: 8px; padding: 22px; background: var(--card); border: 4px solid var(--ink); border-radius: 22px; color: var(--ink); text-decoration: none; box-shadow: 8px 8px 0 var(--c, var(--ink)); transition: transform .15s, box-shadow .15s; }
+  a.card:hover { transform: translate(-3px, -3px); box-shadow: 12px 12px 0 var(--c); }
+  a.card:active { transform: translate(2px, 2px); box-shadow: 4px 4px 0 var(--c); }
+  a.card:focus-visible, .top:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+  .card h3 { margin: 0; font: 400 1.4rem/1.15 var(--d); }
+  .card p { margin: 0; color: var(--muted); font-size: 16px; flex: 1; }
+  .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; font-size: 15px; font-weight: 800; color: var(--c); }
+  .meta .go { background: var(--c); color: #fff8e8; padding: 7px 16px; border-radius: 999px; }
+  .card.soon { background: transparent; border: 3px dashed rgba(58,29,18,.55); box-shadow: none; }
+  .badge { display: inline-block; padding: 3px 12px; border-radius: 999px; border: 2px solid var(--ink); color: var(--ink); font-size: 13px; font-weight: 800; }
+  .top { display: inline-block; padding: 12px 22px; border-radius: 999px; background: var(--ink); color: #fff8e8; font-weight: 800; text-decoration: none; box-shadow: 0 5px 0 rgba(58,29,18,.35); }
+  .top:hover { background: #1b3bd1; }
+  footer { margin-top: 48px; border-top: 4px solid var(--ink); padding-top: 24px; color: var(--muted); font-size: 15px; }
 </style>
 </head>
 <body>
 <div class="hero"><div class="wrap">
-  <header><img src="seal.webp" alt="iSMM seal"><h1>iSMM Ministries</h1></header>
+  <header><img src="seal.webp" alt="iSMM seal"><h1 aria-label="iSMM Ministries"><span class="word" aria-hidden="true"><span class="tile" style="--c:#0B3BFF;--i:0">i</span><span class="tile" style="--c:#C2005F;--i:1">S</span><span class="tile" style="--c:#C94308;--i:2">M</span><span class="tile" style="--c:#0B7A6E;--i:3">M</span></span><span class="word" aria-hidden="true"><span class="tile" style="--c:#5B2BB8;--i:4">M</span><span class="tile" style="--c:#C81B22;--i:5">I</span><span class="tile" style="--c:#187A41;--i:6">N</span><span class="tile" style="--c:#7A1FD1;--i:7">I</span><span class="tile" style="--c:#0A5A8A;--i:8">S</span><span class="tile" style="--c:#A8007F;--i:9">T</span><span class="tile" style="--c:#0B3BFF;--i:10">R</span><span class="tile" style="--c:#C2005F;--i:11">I</span><span class="tile" style="--c:#C94308;--i:12">E</span><span class="tile" style="--c:#0B7A6E;--i:13">S</span></span></h1></header>
   <p class="intro">Every ministry's design picker in one place. Open a card to compare that ministry's design directions. Ministries marked <span class="badge">Coming soon</span> don't have a picker yet.</p>
   <a class="top" href="https://ismmcogic-designs.vercel.app/">iSMM main site designs →</a>
 </div></div>
@@ -75,10 +75,13 @@ const MINISTRIES = [
   { name: 'C.O.G.I.C. Young Ladies Workshop', kind: 'Seminar', line: 'Self-awareness and self-appreciation for young women.' },
 ];
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const COLS=['#0B3BFF', '#C2005F', '#C94308', '#0B7A6E', '#5B2BB8', '#C81B22', '#187A41', '#7A1FD1', '#0A5A8A', '#A8007F'];
+let ci=0;
 function card(m) {
+  const c=COLS[ci++ % COLS.length];
   const inner = `<h3>${esc(m.name)}</h3><p>${esc(m.line)}</p>`;
   if (!m.url) return `<div class="card soon">${inner}<div class="meta"><span class="badge">Coming soon</span></div></div>`;
-  return `<a class="card" href="${m.url}">${inner}<div class="meta"><span>${m.n} designs</span><span class="go">Open picker →</span></div></a>`;
+  return `<a class="card" style="--c:${c}" href="${m.url}">${inner}<div class="meta"><span>${m.n} designs</span><span class="go">Open picker →</span></div></a>`;
 }
 const root = document.getElementById('root');
 for (const [kind, label] of [['Competition', 'Competitions'], ['Seminar', 'Seminars']]) {
